@@ -52,11 +52,23 @@ pipeline {
                 sh 'terraform validate'
             }
         }
+
+        stage('Terraform Plan') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'aws-terraform-credentials',
+                    usernameVariable: 'AWS_ACCESS_KEY_ID',
+                    passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                )]) {
+                    sh 'terraform plan -input=false -no-color'
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'Terraform initialization, validation, and AWS authentication completed successfully.'
+            echo 'Terraform initialization, validation, and plan completed successfully.'
         }
 
         failure {
