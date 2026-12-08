@@ -1,0 +1,7 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform-state-backup.json
+*.tfplan
+*.pem
+*.key
