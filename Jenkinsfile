@@ -6,6 +6,10 @@ pipeline {
         timestamps()
     }
 
+    environment {
+        AWS_DEFAULT_REGION = 'eu-north-1'
+    }
+
     stages {
         stage('Terraform Version') {
             steps {
@@ -19,9 +23,27 @@ pipeline {
             }
         }
 
+        stage('AWS Authentication') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'aws-terraform-credentials',
+                    usernameVariable: 'AWS_ACCESS_KEY_ID',
+                    passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                )]) {
+                    sh 'aws sts get-caller-identity'
+                }
+            }
+        }
+
         stage('Terraform Init') {
             steps {
-                sh 'terraform init -input=false'
+                withCredentials([usernamePassword(
+                    credentialsId: 'aws-terraform-credentials',
+                    usernameVariable: 'AWS_ACCESS_KEY_ID',
+                    passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                )]) {
+                    sh 'terraform init -input=false'
+                }
             }
         }
 
@@ -34,7 +56,7 @@ pipeline {
 
     post {
         success {
-            echo 'Terraform initialization and validation completed successfully.'
+            echo 'Terraform initialization, validation, and AWS authentication completed successfully.'
         }
 
         failure {
