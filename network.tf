@@ -4,7 +4,8 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 
   tags = {
-    Name = "reverse-proxy-vpc"
+    Name                = "reverse-proxy-vpc"
+    JenkinsPipelineTest = "apply-test"
   }
 }
 
