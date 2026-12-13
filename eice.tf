@@ -1,6 +1,6 @@
 resource "aws_ec2_instance_connect_endpoint" "main" {
-  subnet_id          = "subnet-0a12dbb1af5a40706"
-  security_group_ids = ["sg-09434442c445054a9"]
+  subnet_id          = aws_subnet.private_1b.id
+  security_group_ids = [aws_security_group.eice_endpoint.id]
   preserve_client_ip = false
 
   tags = {

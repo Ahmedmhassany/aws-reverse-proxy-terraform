@@ -5,3 +5,9 @@ terraform-state-backup.json
 *.tfplan
 *.pem
 *.key
+
+# Local values kept out of the repo
+terraform.tfvars
+*.auto.tfvars
+backend.hcl
+crash.log

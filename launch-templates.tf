@@ -8,7 +8,9 @@ resource "aws_launch_template" "nginx_proxy" {
     aws_security_group.nginx_proxy.id
   ]
 
-  user_data = filebase64("${path.module}/nginx-user-data.sh")
+  user_data = base64encode(templatefile("${path.module}/nginx-user-data.sh.tftpl", {
+    internal_alb_dns = aws_lb.internal.dns_name
+  }))
 
   metadata_options {
     http_endpoint               = "enabled"

@@ -37,12 +37,16 @@ pipeline {
 
         stage('Terraform Init') {
             steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'aws-terraform-credentials',
-                    usernameVariable: 'AWS_ACCESS_KEY_ID',
-                    passwordVariable: 'AWS_SECRET_ACCESS_KEY'
-                )]) {
-                    sh 'terraform init -input=false'
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'aws-terraform-credentials',
+                        usernameVariable: 'AWS_ACCESS_KEY_ID',
+                        passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                    ),
+                    string(credentialsId: 'tf-state-bucket', variable: 'TF_STATE_BUCKET')
+                ]) {
+                    // Single quotes: the shell expands the secret, so Groovy never interpolates it.
+                    sh 'terraform init -input=false -backend-config="bucket=$TF_STATE_BUCKET"'
                 }
             }
         }
@@ -55,11 +59,14 @@ pipeline {
 
         stage('Terraform Plan') {
             steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'aws-terraform-credentials',
-                    usernameVariable: 'AWS_ACCESS_KEY_ID',
-                    passwordVariable: 'AWS_SECRET_ACCESS_KEY'
-                )]) {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'aws-terraform-credentials',
+                        usernameVariable: 'AWS_ACCESS_KEY_ID',
+                        passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                    ),
+                    string(credentialsId: 'admin-ssh-cidr', variable: 'TF_VAR_admin_ssh_cidr')
+                ]) {
                     script {
                         def planExitCode = sh(
                             script: 'terraform plan -input=false -no-color -detailed-exitcode -out=terraform.tfplan',

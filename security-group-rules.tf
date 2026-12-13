@@ -34,7 +34,7 @@ resource "aws_vpc_security_group_ingress_rule" "nginx_ssh_from_eice" {
 
 resource "aws_vpc_security_group_ingress_rule" "nginx_ssh_from_ip" {
   security_group_id = aws_security_group.nginx_proxy.id
-  cidr_ipv4         = "105.181.12.17/32"
+  cidr_ipv4         = var.admin_ssh_cidr
   ip_protocol       = "tcp"
   from_port         = 22
   to_port           = 22
@@ -58,7 +58,7 @@ resource "aws_vpc_security_group_ingress_rule" "app_http_from_internal_alb" {
 
 resource "aws_vpc_security_group_ingress_rule" "eice_ssh_from_ip" {
   security_group_id = aws_security_group.eice_endpoint.id
-  cidr_ipv4         = "105.181.12.17/32"
+  cidr_ipv4         = var.admin_ssh_cidr
   ip_protocol       = "tcp"
   from_port         = 22
   to_port           = 22

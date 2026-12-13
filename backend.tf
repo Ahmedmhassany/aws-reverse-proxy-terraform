@@ -1,6 +1,7 @@
+# The bucket name is not stored in the repo because it contains the AWS account ID.
+# Pass it at init time: terraform init -backend-config=backend.hcl (see backend.hcl.example).
 terraform {
   backend "s3" {
-    bucket       = "ahmed-aws-reverse-proxy-tfstate-618158386122-eu-north-1"
     key          = "reverse-proxy/terraform.tfstate"
     region       = "eu-north-1"
     encrypt      = true

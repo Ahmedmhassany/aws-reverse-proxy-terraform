@@ -9,7 +9,7 @@ server {
     server_name _;
 
     location / {
-        proxy_pass http://internal-nternal-app-alb-453716265.eu-north-1.elb.amazonaws.com;
+        proxy_pass http://${internal_alb_dns};
 
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;

@@ -1,0 +1,6 @@
+# Shell scripts run on Linux EC2 instances: CRLF line endings break them.
+*.sh     text eol=lf
+*.tftpl  text eol=lf
+*.tf     text eol=lf
+*.hcl    text eol=lf
+Jenkinsfile text eol=lf
